@@ -1,0 +1,33 @@
+def get_random_title():
+    titles = list(set([904090023, 904090026, 904090027, 904290048, 904590058, 904590059, 904790062, 904890068, 904990069, 904990070, 904990071, 904990072, 905090075, 905190079]))
+    return random.choice(titles)
+
+async def send_team_msg(msg, chat_id, key, iv, AccountUID):
+     root = Team_msg_pb2.GenTeamWhisper()
+     root.type = 1
+     nested_object = root.data
+     nested_object.msg = msg
+     nested_object.chat_id = chat_id
+     nested_object.timestamp = int(datetime.now().timestamp())
+     nested_object.chat_type = 2
+     nested_object.language = "en"
+     nested_details = nested_object.field9
+     nested_details.avatar_id = get_random_avatar()
+     nested_details.rank = 330
+     nested_details.badge = 102000015
+     nested_details.field10 = 1
+     nested_details.global_rank_pos = 1
+     nested_details.badge_info.value = 2
+     nested_details.prime_info.prime_level = 8
+     nested_details.prime_info.prime_hex = "\u0010\u0015\b\n\u000b\u0015\f\u000f\u0011\u0004\u0007\u0002\u0003\r\u000e\u0012\u0001\u0005\u0006"
+     nested_options = nested_object.field13
+     nested_options.url_type = 2
+     nested_options.curl_platform = 1
+     nested_object.empty_field.SetInParent()
+     packet = root.SerializeToString().hex()
+     encrypted_packet = await encrypt_packet(packet, key, iv)
+     packet_length = len(encrypted_packet) // 2
+     hex_length = await base_to_hex(packet_length)
+     packet_prefix = "121500" + "0" * (6 - len(hex_length))
+     final_packet = packet_prefix + hex_length + encrypted_packet
+     return bytes.fromhex(final_packet)

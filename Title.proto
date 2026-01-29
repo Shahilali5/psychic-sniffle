@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+# @KillerSharmaBot, @AKIRU_7, @The_Immortal_King
+
+message GenTeamTitle {
+  int32 type = 1;
+  Nested2 data = 2;
+  
+  message Nested2 {
+    string msg = 4;
+    int64 chat_id = 2;
+    int64 timestamp = 5;
+    int32 chat_type = 7;
+    string language = 10;
+    Nested9 field9 = 9;
+    Nested13 field13 = 13;
+    Nested14 empty_field = 14;
+    
+    message Nested14 {}
+    
+    message Nested9 {
+      int64 avatar_id = 2;
+      int32 rank = 4;
+      int32 badge = 5;
+      int32 field10 = 10;
+      int32 global_rank_pos = 11;
+      NestedBadge badge_info = 13;
+      NestedPrime prime_info = 14;
+      
+      message NestedBadge {
+        int32 value = 1;
+      }
+      
+      message NestedPrime {
+        int32 prime_level = 2;
+        string prime_hex = 3;
+      }
+    }
+    
+    message Nested13 {
+      int32 url_type = 2;
+      int32 curl_platform = 3;
+    }
+  }
+}
